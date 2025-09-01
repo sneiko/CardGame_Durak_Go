@@ -1,0 +1,63 @@
+scalar JSON
+
+enum RoomStatus {
+    Created, ReadyForStart, Game, Finished
+}
+
+type Card { suit: String!, rank: String! }
+type Player { id: ID!, hand: [Card!]! }
+type TablePileCard { attack: Card!, defense: Card }
+type Room {
+    id: ID!
+    creatorPlayerId: ID!
+    stake: Int!
+    playerIds: [ID!]!
+    status: RoomStatus!
+    maxPlayers: Int!
+    readyIds: [ID!]!
+    observers: [ID!]!
+    createdAt: String
+    startedAt: String
+    finishedAt: String
+}
+
+type RoomState {
+    id: ID!
+    players: [Player!]!
+    deckCount: Int!
+    trump: String!
+    table: [TablePileCard!]!
+    attackerIndex: Int!
+    defenderIndex: Int!
+    phase: String!
+    winnerIds: [ID!]!
+    stake: Int
+}
+
+type AuthResult {
+    accessToken: String!
+    refreshToken: String!
+}
+
+type Subscription {
+    roomUpdated(id: ID!): RoomState
+}
+
+type Query {
+    game(id: ID!): RoomState
+    games: [RoomState!]!
+    rooms(stakeFrom: Int, stakeTo: Int): [Room!]!
+}
+
+type Mutation {
+    authTg(inputData: String): AuthResult
+    attack(gameId: ID!, playerId: ID!, suit: String!, rank: String!): RoomState
+    defend(gameId: ID!, playerId: ID!, attackIndex: Int!, suit: String!, rank: String!): RoomState
+    pass(gameId: ID!): RoomState
+    take(gameId: ID!): RoomState
+    createRoom(id: ID!, stake: Int!, creatorId: ID!, maxPlayers: Int): Room
+    joinRoom(id: ID!, playerId: ID!): Room
+    setReadyInRoom(id: ID!, playerId: ID!, ready: Boolean!): Room
+    kickFromRoom(id: ID!, requesterId: ID!, targetId: ID!): Room
+    startRoom(id: ID!, requesterId: ID!): RoomState
+}

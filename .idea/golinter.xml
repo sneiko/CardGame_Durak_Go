@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GoLinterSettings">
+    <option name="enabledLinters">
+      <list>
+        <option value="staticcheck" />
+        <option value="govet" />
+        <option value="sloglint" />
+        <option value="zerologlint" />
+        <option value="noctx" />
+        <option value="gocritic" />
+        <option value="goconst" />
+        <option value="errcheck" />
+        <option value="rowserrcheck" />
+        <option value="ineffassign" />
+        <option value="gosec" />
+        <option value="unused" />
+        <option value="tagalign" />
+        <option value="paralleltest" />
+        <option value="prealloc" />
+      </list>
+    </option>
+    <option name="linterSelected" value="true" />
+  </component>
+</project>
